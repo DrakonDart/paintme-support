@@ -3,69 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PaintMe – Privacy Policy. PaintMe does not collect any personal data." />
   <title>PaintMe – Privacy Policy</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #f3e5f5 0%, #e8eaf6 100%);
-      min-height: 100vh;
-      color: #333;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f0ff;
+      color: #222;
+      line-height: 1.7;
     }
 
     header {
-      background: linear-gradient(90deg, #ab47bc, #42a5f5);
-      padding: 28px 24px;
+      background: linear-gradient(135deg, #ab47bc, #42a5f5);
+      padding: 32px 24px 28px;
       text-align: center;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      color: white;
     }
-    header h1 {
-      color: #fff;
-      font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-    header p {
-      color: rgba(255,255,255,0.85);
-      margin-top: 6px;
-      font-size: 1rem;
-    }
+    header .logo { font-size: 2.4rem; margin-bottom: 4px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: 0.5px; }
+    header p  { font-size: 0.95rem; opacity: 0.88; margin-top: 6px; }
 
-    .lang-toggle {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin: 28px auto 0;
-    }
-    .lang-toggle button {
+    .lang-bar {
+      background: white;
+      border-bottom: 1px solid #e0d6f5;
       padding: 8px 24px;
-      border: 2px solid #ab47bc;
-      border-radius: 24px;
-      background: #fff;
-      color: #ab47bc;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
-    .lang-toggle button.active,
-    .lang-toggle button:hover {
-      background: #ab47bc;
-      color: #fff;
-    }
-
-    .container {
-      max-width: 760px;
-      margin: 36px auto 60px;
-      padding: 0 20px;
-    }
-
-    .card {
-      background: #fff;
+    .lang-bar button {
+      background: none;
+      border: 1.5px solid #ab47bc;
       border-radius: 20px;
-      padding: 36px 40px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 4px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #6a1b9a;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-bar button.active,
+    .lang-bar button:hover {
+      background: #ab47bc;
+      color: white;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 36px auto;
+      padding: 0 20px 60px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 28px;
     }
 
     .section { margin-bottom: 28px; }
@@ -75,134 +74,254 @@
       color: #6a1b9a;
       margin-bottom: 8px;
     }
-    .section p {
-      font-size: 0.97rem;
-      line-height: 1.7;
-      color: #444;
-    }
+    .section p { color: #444; font-size: 0.97rem; }
 
     .version {
+      margin-top: 40px;
       text-align: center;
-      color: #aaa;
-      font-size: 0.85rem;
-      margin-top: 32px;
-      padding-top: 20px;
-      border-top: 1px solid #eee;
+      font-size: 0.82rem;
+      color: #999;
     }
 
     footer {
       text-align: center;
       padding: 20px;
       font-size: 0.82rem;
-      color: #999;
+      color: #aaa;
+      border-top: 1px solid #e0d6f5;
     }
     footer a { color: #ab47bc; text-decoration: none; }
 
-    [lang] { display: none; }
-    [lang].visible { display: block; }
+    /* lang visibility */
+    [data-lang] { display: none; }
+    [data-lang].visible { display: block; }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>🎨 PaintMe</h1>
+  <div class="logo">🎨</div>
+  <h1>PaintMe</h1>
   <p>Privacy Policy</p>
 </header>
 
-<div class="lang-toggle">
-  <button class="active" onclick="setLang('en')">English</button>
-  <button onclick="setLang('it')">Italiano</button>
-</div>
+<nav class="lang-bar" role="navigation" aria-label="Language">
+  <button onclick="setLang('en')" id="btn-en" class="active">🇬🇧 English</button>
+  <button onclick="setLang('it')" id="btn-it">🇮🇹 Italiano</button>
+  <button onclick="setLang('es')" id="btn-es">🇪🇸 Español</button>
+  <button onclick="setLang('fr')" id="btn-fr">🇫🇷 Français</button>
+  <button onclick="setLang('pt')" id="btn-pt">🇵🇹 Português</button>
+  <button onclick="setLang('de')" id="btn-de">🇩🇪 Deutsch</button>
+</nav>
 
-<div class="container">
-  <div class="card">
+<main>
 
-    <!-- ── ENGLISH ───────────────────────────────────────────────── -->
-    <div lang="en" class="visible">
+  <!-- ── ENGLISH ─────────────────────────────────────────────── -->
+  <div data-lang="en" class="visible">
+    <p class="badge">✅ No personal data collected</p>
 
-      <div class="section">
-        <h2>1. Data We Collect</h2>
-        <p>PaintMe does not collect any personal data. No information about you or your child is transmitted to any server. The app works entirely offline.</p>
-      </div>
-
-      <div class="section">
-        <h2>2. Local Storage</h2>
-        <p>The only data stored is your app preferences (canvas background colour, brush settings). This data is saved only on your device and is never shared.</p>
-      </div>
-
-      <div class="section">
-        <h2>3. Third-Party Services</h2>
-        <p>PaintMe does not use analytics, advertising, or any third-party services of any kind.</p>
-      </div>
-
-      <div class="section">
-        <h2>4. Children's Privacy</h2>
-        <p>PaintMe is designed for children aged 3 and up (PEGI 3) and is fully compliant with children's privacy regulations. No personal information is collected from children.</p>
-      </div>
-
-      <div class="section">
-        <h2>5. Changes to This Policy</h2>
-        <p>Any updates to this privacy policy will be communicated through an app update on the store.</p>
-      </div>
-
-      <div class="section">
-        <h2>6. Contact</h2>
-        <p>For privacy-related questions, please contact us through the app page on Google Play Store or App Store.</p>
-      </div>
-
-      <div class="version">Version 1.0 — May 2026</div>
+    <div class="section">
+      <h2>1. Data We Collect</h2>
+      <p>PaintMe does not collect any personal data. No information about you or your child is transmitted to any server. The app works entirely offline.</p>
     </div>
-
-    <!-- ── ITALIANO ──────────────────────────────────────────────── -->
-    <div lang="it">
-
-      <div class="section">
-        <h2>1. Dati Raccolti</h2>
-        <p>PaintMe non raccoglie alcun dato personale. Nessuna informazione relativa a te o a tuo/a figlio/a viene trasmessa a server esterni. L'app funziona completamente offline.</p>
-      </div>
-
-      <div class="section">
-        <h2>2. Dati Locali</h2>
-        <p>L'unico dato salvato riguarda le preferenze dell'app (colore dello sfondo, impostazioni del pennello). Questi dati vengono salvati solo sul tuo dispositivo e non vengono mai condivisi.</p>
-      </div>
-
-      <div class="section">
-        <h2>3. Servizi di Terze Parti</h2>
-        <p>PaintMe non utilizza analisi, pubblicità o servizi di terze parti di alcun tipo.</p>
-      </div>
-
-      <div class="section">
-        <h2>4. Privacy dei Bambini</h2>
-        <p>PaintMe è progettata per bambini dai 3 anni in su (PEGI 3) ed è pienamente conforme alle normative sulla privacy dei minori. Non vengono raccolte informazioni personali dai bambini.</p>
-      </div>
-
-      <div class="section">
-        <h2>5. Modifiche alla Policy</h2>
-        <p>Eventuali aggiornamenti a questa informativa verranno comunicati tramite un aggiornamento dell'app sullo store.</p>
-      </div>
-
-      <div class="section">
-        <h2>6. Contatti</h2>
-        <p>Per domande relative alla privacy, contattaci tramite la pagina dell'app su Google Play Store o App Store.</p>
-      </div>
-
-      <div class="version">Versione 1.0 — Maggio 2026</div>
+    <div class="section">
+      <h2>2. Local Storage</h2>
+      <p>The only data stored is your app preferences (canvas background color, brush settings, language). This data is saved only on your device and is never shared.</p>
     </div>
-
+    <div class="section">
+      <h2>3. Third-Party Services</h2>
+      <p>PaintMe does not use analytics, advertising, or any third-party tracking services. An optional premium upgrade (PaintMe Pro) is available through the Google Play in-app purchase system, which is governed by Google's privacy policy.</p>
+    </div>
+    <div class="section">
+      <h2>4. Children's Privacy</h2>
+      <p>PaintMe is designed for children aged 3 and up and is fully compliant with children's privacy regulations (COPPA, GDPR-K). No personal information is collected from children.</p>
+    </div>
+    <div class="section">
+      <h2>5. Changes to This Policy</h2>
+      <p>Any updates to this privacy policy will be communicated through an app update on the store.</p>
+    </div>
+    <div class="section">
+      <h2>6. Contact</h2>
+      <p>For privacy-related questions, please contact us through the app page on <a href="https://play.google.com/store/apps/details?id=com.paintme.app" style="color:#ab47bc;">Google Play Store</a>.</p>
+    </div>
+    <p class="version">Version 1.0 — May 2026</p>
   </div>
-</div>
+
+  <!-- ── ITALIANO ───────────────────────────────────────────── -->
+  <div data-lang="it">
+    <p class="badge">✅ Nessun dato personale raccolto</p>
+
+    <div class="section">
+      <h2>1. Dati che raccogliamo</h2>
+      <p>PaintMe non raccoglie nessun dato personale. Nessuna informazione su di te o su tuo figlio viene trasmessa a server. L'app funziona completamente offline.</p>
+    </div>
+    <div class="section">
+      <h2>2. Archiviazione locale</h2>
+      <p>Gli unici dati salvati sono le preferenze dell'app (colore sfondo, impostazioni pennello, lingua). Questi dati rimangono solo sul tuo dispositivo e non vengono mai condivisi.</p>
+    </div>
+    <div class="section">
+      <h2>3. Servizi di terze parti</h2>
+      <p>PaintMe non utilizza analytics, pubblicità o tracciamento di terze parti. È disponibile un aggiornamento premium opzionale (PaintMe Pro) tramite il sistema di acquisto in-app di Google Play, regolato dalla privacy policy di Google.</p>
+    </div>
+    <div class="section">
+      <h2>4. Privacy dei bambini</h2>
+      <p>PaintMe è progettata per bambini dai 3 anni e rispetta la normativa sulla privacy dei minori (COPPA, GDPR-K). Nessuna informazione personale viene raccolta dai bambini.</p>
+    </div>
+    <div class="section">
+      <h2>5. Modifiche a questa policy</h2>
+      <p>Eventuali aggiornamenti verranno comunicati tramite un aggiornamento dell'app sullo store.</p>
+    </div>
+    <div class="section">
+      <h2>6. Contatti</h2>
+      <p>Per domande sulla privacy, contattaci tramite la pagina dell'app su <a href="https://play.google.com/store/apps/details?id=com.paintme.app" style="color:#ab47bc;">Google Play Store</a>.</p>
+    </div>
+    <p class="version">Versione 1.0 — Maggio 2026</p>
+  </div>
+
+  <!-- ── ESPAÑOL ─────────────────────────────────────────────── -->
+  <div data-lang="es">
+    <p class="badge">✅ No se recopilan datos personales</p>
+
+    <div class="section">
+      <h2>1. Datos que recopilamos</h2>
+      <p>PaintMe no recopila ningún dato personal. No se transmite información sobre ti ni sobre tu hijo a ningún servidor. La app funciona completamente sin conexión.</p>
+    </div>
+    <div class="section">
+      <h2>2. Almacenamiento local</h2>
+      <p>Los únicos datos guardados son las preferencias de la app (color de fondo, ajustes del pincel, idioma). Estos datos se almacenan solo en tu dispositivo y nunca se comparten.</p>
+    </div>
+    <div class="section">
+      <h2>3. Servicios de terceros</h2>
+      <p>PaintMe no utiliza análisis, publicidad ni rastreo de terceros. Existe una mejora premium opcional (PaintMe Pro) disponible a través del sistema de compras integradas de Google Play, regido por la política de privacidad de Google.</p>
+    </div>
+    <div class="section">
+      <h2>4. Privacidad de los niños</h2>
+      <p>PaintMe está diseñada para niños a partir de 3 años y cumple con las normativas de privacidad infantil (COPPA, GDPR-K). No se recopila ninguna información personal de menores.</p>
+    </div>
+    <div class="section">
+      <h2>5. Cambios en esta política</h2>
+      <p>Cualquier actualización se comunicará mediante una actualización de la app en la tienda.</p>
+    </div>
+    <div class="section">
+      <h2>6. Contacto</h2>
+      <p>Para preguntas sobre privacidad, contáctanos a través de la página de la app en <a href="https://play.google.com/store/apps/details?id=com.paintme.app" style="color:#ab47bc;">Google Play Store</a>.</p>
+    </div>
+    <p class="version">Versión 1.0 — Mayo 2026</p>
+  </div>
+
+  <!-- ── FRANÇAIS ────────────────────────────────────────────── -->
+  <div data-lang="fr">
+    <p class="badge">✅ Aucune donnée personnelle collectée</p>
+
+    <div class="section">
+      <h2>1. Données collectées</h2>
+      <p>PaintMe ne collecte aucune donnée personnelle. Aucune information vous concernant ou concernant votre enfant n'est transmise à des serveurs. L'application fonctionne entièrement hors ligne.</p>
+    </div>
+    <div class="section">
+      <h2>2. Stockage local</h2>
+      <p>Les seules données enregistrées sont vos préférences (couleur de fond, réglages du pinceau, langue). Ces données sont uniquement sur votre appareil et ne sont jamais partagées.</p>
+    </div>
+    <div class="section">
+      <h2>3. Services tiers</h2>
+      <p>PaintMe n'utilise aucun outil d'analyse, de publicité ou de suivi tiers. Une mise à niveau premium optionnelle (PaintMe Pro) est disponible via le système d'achat intégré de Google Play, régi par la politique de confidentialité de Google.</p>
+    </div>
+    <div class="section">
+      <h2>4. Confidentialité des enfants</h2>
+      <p>PaintMe est conçue pour les enfants à partir de 3 ans et respecte pleinement les réglementations sur la confidentialité des mineurs (COPPA, RGPD-K). Aucune information personnelle n'est collectée auprès des enfants.</p>
+    </div>
+    <div class="section">
+      <h2>5. Modifications de cette politique</h2>
+      <p>Toute mise à jour sera communiquée via une mise à jour de l'application sur le store.</p>
+    </div>
+    <div class="section">
+      <h2>6. Contact</h2>
+      <p>Pour toute question relative à la confidentialité, contactez-nous via la page de l'application sur <a href="https://play.google.com/store/apps/details?id=com.paintme.app" style="color:#ab47bc;">Google Play Store</a>.</p>
+    </div>
+    <p class="version">Version 1.0 — Mai 2026</p>
+  </div>
+
+  <!-- ── PORTUGUÊS ───────────────────────────────────────────── -->
+  <div data-lang="pt">
+    <p class="badge">✅ Nenhum dado pessoal coletado</p>
+
+    <div class="section">
+      <h2>1. Dados que coletamos</h2>
+      <p>PaintMe não coleta nenhum dado pessoal. Nenhuma informação sobre você ou seu filho é transmitida a servidores. O app funciona completamente offline.</p>
+    </div>
+    <div class="section">
+      <h2>2. Armazenamento local</h2>
+      <p>Os únicos dados salvos são as preferências do app (cor de fundo, configurações do pincel, idioma). Esses dados ficam apenas no seu dispositivo e nunca são compartilhados.</p>
+    </div>
+    <div class="section">
+      <h2>3. Serviços de terceiros</h2>
+      <p>PaintMe não usa análise, publicidade ou rastreamento de terceiros. Uma atualização premium opcional (PaintMe Pro) está disponível pelo sistema de compras do Google Play, regido pela política de privacidade do Google.</p>
+    </div>
+    <div class="section">
+      <h2>4. Privacidade infantil</h2>
+      <p>PaintMe é desenvolvida para crianças a partir de 3 anos e está em total conformidade com as regulamentações de privacidade infantil (COPPA, LGPD). Nenhuma informação pessoal é coletada de crianças.</p>
+    </div>
+    <div class="section">
+      <h2>5. Alterações nesta política</h2>
+      <p>Qualquer atualização será comunicada por meio de uma atualização do aplicativo na loja.</p>
+    </div>
+    <div class="section">
+      <h2>6. Contato</h2>
+      <p>Para dúvidas sobre privacidade, entre em contato pela página do app na <a href="https://play.google.com/store/apps/details?id=com.paintme.app" style="color:#ab47bc;">Google Play Store</a>.</p>
+    </div>
+    <p class="version">Versão 1.0 — Maio 2026</p>
+  </div>
+
+  <!-- ── DEUTSCH ─────────────────────────────────────────────── -->
+  <div data-lang="de">
+    <p class="badge">✅ Keine persönlichen Daten werden gesammelt</p>
+
+    <div class="section">
+      <h2>1. Gesammelte Daten</h2>
+      <p>PaintMe sammelt keine persönlichen Daten. Es werden keine Informationen über Sie oder Ihr Kind an Server übermittelt. Die App funktioniert vollständig offline.</p>
+    </div>
+    <div class="section">
+      <h2>2. Lokale Speicherung</h2>
+      <p>Die einzigen gespeicherten Daten sind Ihre App-Einstellungen (Hintergrundfarbe, Pinseleinstellungen, Sprache). Diese bleiben nur auf Ihrem Gerät und werden nie geteilt.</p>
+    </div>
+    <div class="section">
+      <h2>3. Drittanbieterdienste</h2>
+      <p>PaintMe verwendet keine Analyse-, Werbe- oder Tracking-Dienste von Drittanbietern. Ein optionales Premium-Upgrade (PaintMe Pro) ist über das In-App-Kaufsystem von Google Play verfügbar, das der Datenschutzrichtlinie von Google unterliegt.</p>
+    </div>
+    <div class="section">
+      <h2>4. Datenschutz für Kinder</h2>
+      <p>PaintMe ist für Kinder ab 3 Jahren konzipiert und erfüllt vollständig die Datenschutzvorschriften für Minderjährige (COPPA, DSGVO-K). Es werden keine persönlichen Informationen von Kindern erfasst.</p>
+    </div>
+    <div class="section">
+      <h2>5. Änderungen dieser Richtlinie</h2>
+      <p>Aktualisierungen werden durch ein App-Update im Store mitgeteilt.</p>
+    </div>
+    <div class="section">
+      <h2>6. Kontakt</h2>
+      <p>Bei datenschutzbezogenen Fragen kontaktieren Sie uns über die App-Seite im <a href="https://play.google.com/store/apps/details?id=com.paintme.app" style="color:#ab47bc;">Google Play Store</a>.</p>
+    </div>
+    <p class="version">Version 1.0 — Mai 2026</p>
+  </div>
+
+</main>
 
 <footer>
-  &copy; 2026 <a href="https://github.com/DrakonDart" target="_blank">DrakonDart</a> · PaintMe
+  <p>© 2026 <a href="https://github.com/DrakonDart">DrakonDart</a> · PaintMe · <a href="https://drakondart.github.io/paintme-support/">drakondart.github.io/paintme-support</a></p>
 </footer>
 
 <script>
   function setLang(lang) {
-    document.querySelectorAll('[lang]').forEach(el => el.classList.remove('visible'));
-    document.querySelector('[lang="' + lang + '"]').classList.add('visible');
-    document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
-    event.target.classList.add('active');
+    document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('visible'));
+    document.querySelectorAll('.lang-bar button').forEach(btn => btn.classList.remove('active'));
+    const target = document.querySelector('[data-lang="' + lang + '"]');
+    const btn    = document.getElementById('btn-' + lang);
+    if (target) target.classList.add('visible');
+    if (btn)    btn.classList.add('active');
   }
+
+  // Auto-detect browser language
+  const browserLang = (navigator.language || 'en').split('-')[0];
+  const supported = ['en','it','es','fr','pt','de'];
+  if (supported.includes(browserLang)) setLang(browserLang);
 </script>
 
 </body>
